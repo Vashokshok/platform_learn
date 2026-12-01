@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <meta name="description" content="Интерактивный тренажёр критического мышления и проверки ответов искусственного интеллекта.">
+    <title>Сверка — тренажёр проверки ответов ИИ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Основная навигация">
+        <a class="brand" href="#" aria-label="Сверка — на главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M7 16.5 13.1 22 25 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2"/></svg>
+          </span>
+          <span>сверка<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="nav-caption">ТВОЁ ПРОСТРАНСТВО</p>
+        <nav class="main-nav">
+          <a class="nav-link active" href="#training" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">▦</span> Тренажёр
+          </a>
+          <a class="nav-link" href="#progress">
+            <span class="nav-icon" aria-hidden="true">↗</span> Мой прогресс
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="tip-card">
+            <span class="tip-spark" aria-hidden="true">✳</span>
+            <p class="tip-title">Золотое правило</p>
+            <p>Уверенный тон ещё не значит, что ответ верный.</p>
+          </div>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true">У</div>
+            <div><strong>Ученик</strong><span>Исследователь</span></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="training">
+        <header class="topbar">
+          <div class="breadcrumbs">Обучение <span>/</span> Проверка ответов ИИ</div>
+          <a class="topbar-link" href="#how-it-works">Как это работает <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <section class="welcome">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> НАВЫК ЭПОХИ ИИ</div>
+            <h1>Не верь на слово.<br><span>Проверь.</span></h1>
+            <p class="welcome-copy">Для студентов и начинающих специалистов: находи ошибки в ответах нейросети и учись проверять факты шаг за шагом.</p>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-center">✓</div>
+            <span class="art-star star-one">✳</span>
+            <span class="art-star star-two">✦</span>
+            <span class="art-note">fact<br>check</span>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-label="Учебный тренажёр">
+          <div class="practice-column">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">ТВОЯ ПРАКТИКА</p>
+                <h2>Поймай неточность</h2>
+              </div>
+              <div class="task-count" id="task-count">Задание 1 из 3</div>
+            </div>
+
+            <div class="exercise-card">
+              <div class="exercise-topline">
+                <span class="topic-tag"><span aria-hidden="true">◈</span> <span id="task-topic">Наука и космос</span></span>
+                <span class="difficulty"><span aria-hidden="true">●</span> Лёгкий уровень</span>
+              </div>
+              <h3 id="task-title">Проверь ответ про Плутон</h3>
+              <p class="task-prompt" id="task-prompt">Нейросеть ответила на вопрос: «Сколько планет в Солнечной системе?»</p>
+
+              <div class="answer-box">
+                <div class="answer-label">
+                  <span class="ai-badge" aria-hidden="true">✳</span>
+                  <span>ОТВЕТ НЕЙРОСЕТИ</span>
+                  <span class="answer-label-note">может ошибаться</span>
+                </div>
+                <div class="claims" id="claims" role="group" aria-label="Выбери утверждение с ошибкой"></div>
+              </div>
+
+              <div class="task-instruction">
+                <span class="instruction-number">1</span>
+                <div><strong>Какое утверждение кажется неверным?</strong><span>Нажми на одну из фраз выше.</span></div>
+              </div>
+
+              <div class="reflection">
+                <label for="source-input">
+                  <span class="instruction-number">2</span>
+                  <span><strong>Как бы ты это проверил?</strong><span>Назови источник или способ проверки.</span></span>
+                </label>
+                <textarea id="source-input" rows="2" placeholder="Например: найду официальное определение на сайте научной организации…" maxlength="300"></textarea>
+                <div class="reflection-footer">
+                  <span>Не нужно знать всё — важно уметь проверить.</span>
+                  <span id="char-count">0 / 300</span>
+                </div>
+              </div>
+
+              <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+
+              <div class="exercise-actions">
+                <button class="hint-button" id="hint-button" type="button"><span aria-hidden="true">✦</span> Нужна подсказка?</button>
+                <div class="action-buttons">
+                  <button class="next-button" id="next-button" type="button" hidden>Следующее задание <span aria-hidden="true">→</span></button>
+                  <button class="primary-button" id="check-button" type="button">Проверить ответ <span aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="right-column" id="progress">
+            <section class="progress-card">
+              <div class="card-heading">
+                <div><p class="section-kicker">ТВОЙ ПУТЬ</p><h2>Уже получается</h2></div>
+                <span class="progress-icon" aria-hidden="true">↗</span>
+              </div>
+              <div class="progress-number"><span id="completed-count">0</span><small> / 3</small></div>
+              <p class="progress-caption">заданий пройдено</p>
+              <div class="progress-track" role="progressbar" aria-label="Прогресс"><span id="progress-fill"></span></div>
+              <div class="progress-meta"><span>Начало пути</span><span>Фактчекер</span></div>
+            </section>
+
+            <section class="lesson-card" id="how-it-works">
+              <div class="lesson-icon" aria-hidden="true">✳</div>
+              <p class="section-kicker">МИКРОУРОК</p>
+              <h2>Три шага к точному ответу</h2>
+              <ol class="steps-list">
+                <li><span>01</span>Раздели ответ на отдельные факты</li>
+                <li><span>02</span>Проверь важное по надёжному источнику</li>
+                <li><span>03</span>Сверь дату и контекст</li>
+              </ol>
+              <div class="lesson-footer"><span>⏱</span> 2 минуты на чтение</div>
+            </section>
+
+            <div class="encouragement"><span aria-hidden="true">✳</span> Ошибаться — часть обучения. Проверять — уже навык.</div>
+          </aside>
+        </section>
+        <footer class="page-footer">Сверка — учись думать вместе с ИИ, а не вместо него.</footer>
+      </main>
+    </div>
+  </body>
+</html>
